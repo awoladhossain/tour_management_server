@@ -1,12 +1,13 @@
 import http from "http";
 import mongoose from "mongoose";
 import "dotenv/config";
-import app from "./app.js";
-import pino from "pino";
-import { envVariable } from "./app/config/config.js";
+import app from "./app";
+// import pino from "pino";
+import { envVariable } from "./app/config/config";
+import { pinoLogger } from "./app/utils/pino.logger";
 
 const server = http.createServer(app);
-const logger = pino();
+// const logger = pino();
 
 // function getEnv(name: string): string {
 //   const value = envVariable.MONGO_URI;
@@ -22,13 +23,13 @@ const MONGO_URI = envVariable.MONGO_URI as string;
 async function start() {
   try {
     await mongoose.connect(MONGO_URI);
-    logger.info("DB connected");
+    pinoLogger.info("DB connected");
 
     server.listen(PORT, () => {
-      logger.info(`Server listening on ${PORT}`);
+      pinoLogger.info(`Server listening on ${PORT}`);
     });
   } catch (err) {
-    logger.error(err, "Startup error");
+    pinoLogger.error(err, "Startup error");
     process.exit(1);
   }
 }
@@ -76,7 +77,7 @@ async function start() {
 // throw new Error("i forgot to work")
 
 const shutDown = async (signal: string, err?: unknown) => {
-  logger.error({ signal, err }, "Shutt down ...");
+  pinoLogger.error({ signal, err }, "Shutt down ...");
   await mongoose.disconnect();
 
   server.close(() => {
