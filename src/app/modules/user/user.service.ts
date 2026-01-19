@@ -1,10 +1,19 @@
+import AppError from "../../errors/AppError";
 import { IUser } from "./user.interface";
 import User from "./user.model";
 
 const createUserService = async (payload: Partial<IUser>) => {
-  const user = await User.create({
-    ...payload,
-  });
+  if (!payload.email) {
+    throw new Error("Email is required");
+  }
+
+  const existingUser = await User.findOne({ email: payload.email });
+
+  if (existingUser) {
+    throw new AppError(409, "Email already exists");
+  }
+
+  const user = await User.create(payload);
   return user;
 };
 

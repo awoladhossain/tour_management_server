@@ -1,6 +1,8 @@
 import express, { NextFunction, Request, Response } from "express";
 import cors from "cors";
 import { MainRoute } from "./app/routes";
+import { envVariable } from "./app/config/config";
+import { globalErrorHandler } from "./app/middlewares/globalErrorHandler";
 const app = express();
 
 app.use(express.json());
@@ -14,11 +16,6 @@ app.get("/", (req: Request, res: Response) => {
   });
 });
 
-app.use((err: any, req: Request, res: Response, next: NextFunction) => {
-  res.status(500).json({
-    success:false,
-    message:`Something went wrong!! ${err.message}`
-  })
-});
+app.use(globalErrorHandler);
 
 export default app;
