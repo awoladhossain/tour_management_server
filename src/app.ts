@@ -1,5 +1,4 @@
-import express, { Request, Response } from "express";
-import { userRoutes } from "./app/modules/user/user.routes";
+import express, { NextFunction, Request, Response } from "express";
 import cors from "cors";
 import { MainRoute } from "./app/routes";
 const app = express();
@@ -13,6 +12,13 @@ app.get("/", (req: Request, res: Response) => {
   res.json({
     message: "Working on backend",
   });
+});
+
+app.use((err: any, req: Request, res: Response, next: NextFunction) => {
+  res.status(500).json({
+    success:false,
+    message:`Something went wrong!! ${err.message}`
+  })
 });
 
 export default app;

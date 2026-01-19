@@ -2,14 +2,11 @@ import { Request, Response } from "express";
 import { pinoLogger } from "../../utils/pino.logger";
 import User from "./user.model";
 import httpStatus from "http-status";
+import { userService } from "./user.service";
 
 const createUser = async (req: Request, res: Response) => {
   try {
-    const { email, name } = req.body;
-    const user = await User.create({
-      name,
-      email,
-    });
+    const user = await userService.createUserService(req.body);
     res.status(httpStatus.CREATED).json({
       message: "User created Successfully!",
       user,
