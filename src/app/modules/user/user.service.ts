@@ -17,6 +17,12 @@ const createUserService = async (payload: Partial<IUser>) => {
   return user;
 };
 
+const getAllUserService = async () => {
+  const user = await User.find({});
+  return user;
+};
+
 export const userService = {
   createUserService,
+  getAllUserService,
 };
