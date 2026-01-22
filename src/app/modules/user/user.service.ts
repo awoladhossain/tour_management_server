@@ -1,19 +1,33 @@
+import bcrypt from "bcryptjs";
 import AppError from "../../errors/AppError";
-import { IUser } from "./user.interface";
+import { IAuthProvider, IUser } from "./user.interface";
 import User from "./user.model";
+import httpStatus from "http-status";
 
 const createUserService = async (payload: Partial<IUser>) => {
-  if (!payload.email) {
-    throw new Error("Email is required");
+  const { email, password, ...rest } = payload;
+
+  if (!email) {
+    throw new AppError(httpStatus.BAD_REQUEST, "Email is required");
   }
 
-  const existingUser = await User.findOne({ email: payload.email });
-
-  if (existingUser) {
-    throw new AppError(409, "Email already exists");
+  const isUserExist = await User.findOne({ email });
+  if (isUserExist) {
+    throw new AppError(httpStatus.BAD_REQUEST, "User Already Exist");
   }
+  const hashedPassword = await bcrypt.hash(password as string, 10);
 
-  const user = await User.create(payload);
+  const authProvider: IAuthProvider = {
+    provider: "credentials",
+    providerId: email as string,
+  };
+
+  const user = await User.create({
+    email,
+    password: hashedPassword,
+    auths: [authProvider],
+    ...rest,
+  });
   return user;
 };
 
