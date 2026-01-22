@@ -19,7 +19,13 @@ const createUserService = async (payload: Partial<IUser>) => {
 
 const getAllUserService = async () => {
   const user = await User.find({});
-  return user;
+  const totalUser = await User.countDocuments();
+  return {
+    data: user,
+    meta: {
+      total: totalUser,
+    },
+  };
 };
 
 export const userService = {
