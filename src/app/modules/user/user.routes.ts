@@ -12,4 +12,4 @@ router.post(
 );
 router.get("/all-users", userControllers.getAllUser);
 
-export const userRoutes = router;
+export const UserRoutes = router;

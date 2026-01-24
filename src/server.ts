@@ -2,20 +2,10 @@ import http from "http";
 import mongoose from "mongoose";
 import "dotenv/config";
 import app from "./app";
-// import pino from "pino";
 import { envVariable } from "./app/config/config";
 import { pinoLogger } from "./app/utils/pino.logger";
 
 const server = http.createServer(app);
-// const logger = pino();
-
-// function getEnv(name: string): string {
-//   const value = envVariable.MONGO_URI;
-//   if (!value) {
-//     throw new Error(`{name} is not defined`);
-//   }
-//   return value;
-// }
 
 const PORT = Number(envVariable.PORT) || 9000;
 const MONGO_URI = envVariable.MONGO_URI as string;
