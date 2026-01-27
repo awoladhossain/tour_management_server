@@ -4,6 +4,8 @@ import httpStatus from "http-status";
 import User from "../user/user.model";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
+import { generateToken } from "../../utils/jwtHelper";
+import { envVariable } from "../../config/config";
 
 const credentialLoginService = async (payload: Partial<IUser>) => {
   const { email, password } = payload;
@@ -34,9 +36,15 @@ const credentialLoginService = async (payload: Partial<IUser>) => {
     role: isUserExist.role,
   };
 
-  const accessToken = jwt.sign(jwtPayload, "secrate", {
-    expiresIn: "1d",
-  });
+  // const accessToken = jwt.sign(jwtPayload, "secrate", {
+  //   expiresIn: "1d",
+  // });
+
+  const accessToken = generateToken(
+    jwtPayload,
+    envVariable.JWT_SECRET_ACCESS,
+    envVariable.JWT_SECRET_EXPIRES,
+  );
 
   return {
     accessToken,
