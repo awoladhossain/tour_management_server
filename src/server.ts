@@ -4,6 +4,7 @@ import "dotenv/config";
 import app from "./app";
 import { envVariable } from "./app/config/config";
 import { pinoLogger } from "./app/utils/pino.logger";
+import { seedSuperAdmin } from "./app/utils/seedSuperAdmin";
 
 const server = http.createServer(app);
 
@@ -23,6 +24,11 @@ async function start() {
     process.exit(1);
   }
 }
+
+(async () => {
+  await start();
+  await seedSuperAdmin();
+})();
 
 // process.on("unhandledRejection", async (err) => {
 //   console.log("unhandledRejection detected, server shutting down....", err);
@@ -79,5 +85,3 @@ process.on("unhandledRejection", (err) => shutDown("unhandledRejection", err));
 process.on("uncaughtException", (err) => shutDown("uncaughtException", err));
 process.on("SIGTERM", () => shutDown("SIGTERM"));
 process.on("SIGINT", () => shutDown("SIGINT"));
-
-start();

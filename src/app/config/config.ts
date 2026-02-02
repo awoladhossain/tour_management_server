@@ -7,6 +7,8 @@ interface ENVConfig {
   JWT_SECRET_ACCESS: string;
   JWT_SECRET_EXPIRES: string;
   BCRYPT_SALT_ROUND: string;
+  SUPER_ADMIN_EMAIL: string;
+  SUPER_ADMIN_PASSWORD: string;
 }
 
 const loadEnvConfig = (): ENVConfig => {
@@ -17,6 +19,8 @@ const loadEnvConfig = (): ENVConfig => {
     "JWT_SECRET_ACCESS",
     "JWT_SECRET_EXPIRES",
     "BCRYPT_SALT_ROUND",
+    "SUPER_ADMIN_EMAIL",
+    "SUPER_ADMIN_PASSWORD",
   ];
   requiredEnvVariables.forEach((key) => {
     if (!process.env[key]) {
@@ -30,6 +34,8 @@ const loadEnvConfig = (): ENVConfig => {
     JWT_SECRET_ACCESS: process.env.JWT_SECRET_ACCESS as string,
     JWT_SECRET_EXPIRES: process.env.JWT_SECRET_EXPIRES as string,
     BCRYPT_SALT_ROUND: process.env.BCRYPT_SALT_ROUND as string,
+    SUPER_ADMIN_EMAIL: process.env.SUPER_ADMIN_EMAIL as string,
+    SUPER_ADMIN_PASSWORD: process.env.SUPER_ADMIN_PASSWORD as string,
   };
 };
 
