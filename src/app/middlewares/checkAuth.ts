@@ -19,6 +19,7 @@ export const checkAuth =
       if (!authRoles.includes(verifyTokenCheck.role)) {
         throw new AppError(403, "You are not permited to access token");
       }
+      req.user = verifyTokenCheck
       next();
     } catch (error) {
       next(error);
