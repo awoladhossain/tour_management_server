@@ -41,7 +41,23 @@ const getAllUser = catchAsync(
   },
 );
 
+const updateUser = catchAsync(async (req, res) => {
+
+  const result = await userService.updateUserService()
+
+ sendResponse(res, {
+      success: true,
+      statusCode: httpStatus.OK,
+      message: "All User Retrived",
+      data: result.data,
+      meta: result.meta,
+    });
+});
+
+
+
 export const userControllers = {
   createUser,
   getAllUser,
+  updateUser,
 };
