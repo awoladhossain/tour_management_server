@@ -14,5 +14,4 @@ const catchAsync =
     });
   };
 
-
-  export default catchAsync;
+export default catchAsync;

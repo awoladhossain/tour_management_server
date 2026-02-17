@@ -1,8 +1,8 @@
+import bcrypt from "bcryptjs";
 import { envVariable } from "../config/config";
 import { IAuthProvider, IUser, Role } from "../modules/user/user.interface";
 import User from "../modules/user/user.model";
 import { pinoLogger } from "./pino.logger";
-import bcrypt from "bcryptjs";
 
 export const seedSuperAdmin = async () => {
   try {
@@ -18,7 +18,7 @@ export const seedSuperAdmin = async () => {
 
     const hashedPassword = await bcrypt.hash(
       envVariable.SUPER_ADMIN_PASSWORD,
-      saltRounds
+      saltRounds,
     );
 
     const authProvider: IAuthProvider = {

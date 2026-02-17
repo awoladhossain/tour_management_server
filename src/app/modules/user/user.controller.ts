@@ -1,48 +1,40 @@
-import { NextFunction, Request, Response } from "express";
-import { pinoLogger } from "../../utils/pino.logger";
+import { Request, Response } from "express";
 import httpStatus from "http-status";
-import { userService } from "./user.service";
 import catchAsync from "../../utils/catchAsync";
 import sendResponse from "../../utils/sendResponse";
-import { verifyToken } from "../../utils/jwtHelper";
-import { envVariable } from "../../config/config";
-import { JwtPayload } from "jsonwebtoken";
+import { userService } from "./user.service";
 
-const createUser = catchAsync(
-  async (req: Request, res: Response, next: NextFunction) => {
-    const user = await userService.createUserService(req.body);
-    // res.status(httpStatus.CREATED).json({
-    //   message: "User created Successfully!",
-    //   user,
-    // });
+const createUser = catchAsync(async (req: Request, res: Response) => {
+  const user = await userService.createUserService(req.body);
+  // res.status(httpStatus.CREATED).json({
+  //   message: "User created Successfully!",
+  //   user,
+  // });
 
-    sendResponse(res, {
-      success: true,
-      statusCode: httpStatus.CREATED,
-      message: "User Created Successfully",
-      data: user,
-    });
-  },
-);
+  sendResponse(res, {
+    success: true,
+    statusCode: httpStatus.CREATED,
+    message: "User Created Successfully",
+    data: user,
+  });
+});
 
-const getAllUser = catchAsync(
-  async (req: Request, res: Response, next: NextFunction) => {
-    const result = await userService.getAllUserService();
-    // res.status(httpStatus.OK).json({
-    //   success: true,
-    //   message: "All User Retrived",
-    //   user,
-    // });
+const getAllUser = catchAsync(async (req: Request, res: Response) => {
+  const result = await userService.getAllUserService();
+  // res.status(httpStatus.OK).json({
+  //   success: true,
+  //   message: "All User Retrived",
+  //   user,
+  // });
 
-    sendResponse(res, {
-      success: true,
-      statusCode: httpStatus.OK,
-      message: "All User Retrived",
-      data: result.data,
-      meta: result.meta,
-    });
-  },
-);
+  sendResponse(res, {
+    success: true,
+    statusCode: httpStatus.OK,
+    message: "All User Retrived",
+    data: result.data,
+    meta: result.meta,
+  });
+});
 
 const updateUser = catchAsync(async (req, res) => {
   const userId = req.params.id;

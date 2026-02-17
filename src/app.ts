@@ -1,8 +1,8 @@
-import express, { NextFunction, Request, Response } from "express";
 import cors from "cors";
-import { MainRoute } from "./app/routes";
+import express, { Request, Response } from "express";
 import { globalErrorHandler } from "./app/middlewares/globalErrorHandler";
 import notFound from "./app/middlewares/notFound";
+import { MainRoute } from "./app/routes";
 const app = express();
 
 app.use(express.json());

@@ -1,11 +1,10 @@
-import AppError from "../../errors/AppError";
-import { IUser } from "../user/user.interface";
-import httpStatus from "http-status";
-import User from "../user/user.model";
 import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
-import { generateToken } from "../../utils/jwtHelper";
+import httpStatus from "http-status";
 import { envVariable } from "../../config/config";
+import AppError from "../../errors/AppError";
+import { generateToken } from "../../utils/jwtHelper";
+import { IUser } from "../user/user.interface";
+import User from "../user/user.model";
 
 const credentialLoginService = async (payload: Partial<IUser>) => {
   const { email, password } = payload;
