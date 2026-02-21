@@ -45,8 +45,19 @@ const credentialLoginService = async (payload: Partial<IUser>) => {
     envVariable.JWT_SECRET_EXPIRES,
   );
 
+  const refreshToken = generateToken(
+    jwtPayload,
+    envVariable.JWT_SECRET_REFRESH,
+    envVariable.JWT_SECRET_REFRESH_EXPIRES,
+  );
+
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { password: pass, ...rest } = isUserExist.toObject();
+
   return {
     accessToken,
+    refreshToken,
+    user: rest,
   };
 };
 
